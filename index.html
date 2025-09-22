@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+    }
+    .right{
+        height: 700px;
+        position: fixed;
+        background-color: rgb(255, 255, 255);
+        width: 250px;
+        height: 91vh;
+        margin-left: 15px;
+        border-right: 1px solid rgb(193, 193, 193);
+    }
+    .photo{
+        width: 50px;
+    }
+    .photo-2{
+        width: 150px;
+    }
+    .end{
+        margin-top: 200px;
+    }
+    .together{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        margin-top: 5px;
+    }
+    .container{
+        background-color: rgb(255, 255, 255);
+        display:flex;
+        justify-content: center;
+        height: 100vh;
+        width: 60%;
+        margin-left: 400px;
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        grid-template-rows: repeat(4,1fr);
+        gap:10px
+    }
+    .photo-3{
+        width:20px;
+    }
+    .box-1{
+        background-color: rgb(255, 255, 255);
+        grid-column: 1/2;
+        grid-row: 1/2;
+        position: relative;
+        z-index: 1;
+    }
+   .hover{
+        position: absolute;
+        z-index: 2;
+        margin-top: 130px;
+        margin-left: 50px;
+        opacity: 0;
+    }
+    .box-1:hover .hover{
+        opacity: 100%;;
+    }
+    .box-1 img:hover{
+        opacity: 0.6;
+    }
+    .box-2{
+        background-color: rgb(255, 255, 255);
+        grid-column: 1/2;
+        grid-row: 2/3;
+        z-index: 3;
+        position: relative;
+    }
+    .hover{
+        position: absolute;
+        z-index: 4;
+        margin-top: 130px;
+        margin-left: 50px;
+        opacity: 0;
+    }
+    .box-2:hover .hover{
+        opacity: 100%;;
+    }
+    .box-2 img:hover{
+        opacity: 0.6;
+    }
+    .box-3{
+        background-color: rgb(255, 255, 255);
+        grid-column: 1/2;
+        grid-row: 3/5;
+        z-index: 5;
+        position: relative;
+    }
+    .hover{
+        position: absolute;
+        z-index: 6;
+        margin-top: 500px;
+        margin-left: 50px;
+        opacity: 0;
+    }
+    .box-3:hover .hover{
+        opacity: 100%;;
+    }
+    .box-3 img:hover{
+         opacity: 0.6;
+    }
+    .box-4{
+        background-color: rgb(255, 255, 255);
+        grid-column: 2/3;
+        grid-row: 1/2;
+        z-index: 7;
+        position: relative;
+    }
+    .hover{
+        position: absolute;
+        z-index: 8;
+        margin-top: 130px;
+        margin-left: 50px;
+        opacity: 0;
+    }
+    .box-4:hover .hover{
+        opacity: 100%;;
+    }
+    .box-4 img:hover{
+        opacity: 0.6;
+    }
+    .box-5{
+        background-color: rgb(255, 255, 255);
+        grid-column: 2/3;
+        grid-row: 2/3;
+        z-index: 9;
+        position: relative;
+    }
+    .hover{
+        position: absolute;
+        z-index: 10;
+        margin-top: 130px;
+        margin-left: 50px;
+        opacity: 0;
+    }
+    .box-5:hover .hover{
+        opacity: 100%;;
+    }
+    .box-5 img:hover{
+        opacity: 0.6;
+    }
+    .box-6{
+        background-color: rgb(255, 255, 255);
+        grid-column: 2/3;
+        grid-row: 3/4;
+        z-index: 11;
+        position: relative;
+    }
+    .hover{
+        position: absolute;
+        z-index: 12;
+        margin-top: 130px;
+        margin-left: 50px;
+        opacity: 0;
+    }
+    .box-6:hover .hover{
+        opacity: 100%;;
+    }
+    .box-6 img:hover{
+        opacity: 0.6;
+    }
+    .box-7{
+        background-color: #ffffff;
+        grid-column: 2/3;
+        grid-row: 4/5;
+        z-index: 13;
+        position: relative;
+    }
+    .hover{
+        position: absolute;
+        z-index: 14;
+        margin-top: 130px;
+        margin-left: 50px;
+        opacity: 0;
+    }
+    .box-7:hover .hover{
+        opacity: 100%;;
+    }
+    .box-7 img:hover{
+        opacity: 0.6;
+    }
+    .box-8{
+        background-color: rgb(255, 255, 255);
+        grid-column: 3/4;
+        grid-row: 1/3;
+        z-index: 15;
+        position: relative;
+    }
+    .hover{
+        position: absolute;
+        z-index: 16;
+        margin-top: 130px;
+        margin-left: 50px;
+        opacity: 0;
+    }
+    .box-8:hover .hover{
+        opacity: 100%;;
+    }
+    .box-8 img:hover{
+        opacity: 0.6;
+    }
+    .box-9{
+        background-color: rgb(255, 255, 255);
+        grid-column: 3/4;
+        grid-row: 3/4;
+        z-index: 16;
+        position: relative;
+    }
+    .hover{
+        position: absolute;
+        z-index: 17;
+        margin-top: 130px;
+        margin-left: 50px;
+        opacity: 0;
+    }
+    .box-9:hover .hover{
+        opacity: 100%;;
+    }
+    .box-9 img:hover{
+        opacity: 0.6;
+    }
+    .box-10{
+        background-color: rgb(255, 255, 255);
+        grid-column: 3/4;
+        grid-row: 4/5;
+        z-index: 18;
+        position: relative;
+    }
+    .hover{
+        position: absolute;
+        z-index: 19;
+        margin-top: 130px;
+        margin-left: 50px;
+        opacity: 0;
+    }
+    .box-10:hover .hover{
+        opacity: 100%;;
+    }
+    .box-10 img:hover{
+        opacity: 0.6;
+    }
+</style>
+<body>
+    <div class="right">
+        <div class="together">
+            <img class="photo-2" src="images/instagram.png">
+        </div>
+        <div class="together">
+            <img class="photo" src="images/home.png">
+            <span>Главная</span>
+        </div>
+        <div class="together">
+            <img class="photo" src="images/search.png">
+            <span>Пойсковый запрос</span>
+        </div>
+        <div class="together">
+            <img class="photo" src="images/compas.png">
+            <span><b>Интересное</b></span>
+        </div>
+        <div class="together">
+            <img class="photo" src="images/reels.png">
+            <span>Reels</span>
+        </div>
+        <div class="together">
+            <img class="photo" src="images/message.png">
+            <span>Coщбщения</span>
+        </div>
+        <div class="together">
+            <img class="photo" src="images/like.png">
+            <span>Уведомления</span>
+        </div>
+        <div class="together">
+            <img class="photo" src="images/add.png">
+            <span>Создать</span>
+        </div>
+        <div class="together">
+            <img class="photo" src="images/ava.png">
+            <span>Профиль</span>
+        </div>
+        <div class="end">
+            <div class="together">
+            <img class="photo" src="images/main.png">
+            <span>Ещё</span>
+        </div>
+        <div class="together">
+             <img class="photo" src="images/cubik.png">
+             <span>Другиепродукты...</span>
+        </div> 
+        </div>
+    </div>
+    <div class="container">
+            <div class="box-1">
+                <div class="hover">
+                    <img class="photo-3" src="images/likee.png">
+                    <span>156 тыс.</span>
+                    <img class="photo-3" src="images/comment.png">
+                    <span>2 314</span>
+                </div>
+                <img style="width:290px;height: 300px;"src="images/1.jpg">
+            </div>
+            <div class="box-2">
+                 <div class="hover">
+                    <img class="photo-3" src="images/likee.png">
+                    <span>156 тыс.</span>
+                    <img class="photo-3" src="images/comment.png">
+                    <span>2 314</span>
+                </div>
+                <img style="width:290px;height: 300px;"src="images/5.jpg">
+            </div>
+            <div class="box-3">
+                 <div class="hover">
+                    <img class="photo-3" src="images/likee.png">
+                    <span>156 тыс.</span>
+                    <img class="photo-3" src="images/comment.png">
+                    <span>2 314</span>
+                </div>
+                <img style="width:290px;height: 615px;"src="images/3.jpg">
+            </div>
+            <div class="box-4">
+                 <div class="hover">
+                    <img class="photo-3" src="images/likee.png">
+                    <span>156 тыс.</span>
+                    <img class="photo-3" src="images/comment.png">
+                    <span>2 314</span>
+                </div>
+                <img style="width:290px;height: 300px;"src="images/6.jpg">
+            </div>
+            <div class="box-5">
+                 <div class="hover">
+                    <img class="photo-3" src="images/likee.png">
+                    <span>156 тыс.</span>
+                    <img class="photo-3" src="images/comment.png">
+                    <span>2 314</span>
+                </div>
+                <img style="width:290px;height: 300px;"src="images/7.jpg">
+            </div>
+            <div class="box-6">
+                 <div class="hover">
+                    <img class="photo-3" src="images/likee.png">
+                    <span>156 тыс.</span>
+                    <img class="photo-3" src="images/comment.png">
+                    <span>2 314</span>
+                </div>
+                <img style="width:290px;height: 300px;"src="images/8.jpg">
+            </div>
+            <div class="box-7">
+                 <div class="hover">
+                    <img class="photo-3" src="images/likee.png">
+                    <span>156 тыс.</span>
+                    <img class="photo-3" src="images/comment.png">
+                    <span>2 314</span>
+                </div>
+                <img style="width:290px;height: 300px;"src="images/9.jpg">
+            </div>
+            <div class="box-8">
+                 <div class="hover">
+                    <img class="photo-3" src="images/likee.png">
+                    <span>156 тыс.</span>
+                    <img class="photo-3" src="images/comment.png">
+                    <span>2 314</span>
+                </div>
+                <img style="width:290px;height: 615px;"src="images/4.jpg">
+            </div>
+            <div class="box-9">
+                 <div class="hover">
+                    <img class="photo-3" src="images/likee.png">
+                    <span>156 тыс.</span>
+                    <img class="photo-3" src="images/comment.png">
+                    <span>2 314</span>
+                </div>
+                <img style="width:290px;height: 300px;"src="images/13.jpg">
+            </div>
+            <div class="box-10">
+                 <div class="hover">
+                    <img class="photo-3" src="images/likee.png">
+                    <span>156 тыс.</span>
+                    <img class="photo-3" src="images/comment.png">
+                    <span>2 314</span>
+                </div>
+                <img style="width:290px;height: 300px;"src="images/21.jpeg">
+            </div>
+    </div>
+</body>
+</html>
